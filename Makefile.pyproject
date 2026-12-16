@@ -194,9 +194,11 @@ update-files:
 		echo "  updating $$f"; \
 		mkdir -p "$$(dirname $$f)"; \
 		curl -fsSL "$(TEMPLATE_RAW)/$$f" -o "$$f.tmp" || { echo "    failed: $$f"; rm -f "$$f.tmp"; exit 1; }; \
+		if [ "$$f" = ruff.toml ] && [ -n "$(strip $(PROJECT))" ]; then \
+			sed -i "" -e "s,SHORTNAME,$(strip $(PROJECT)),g" "$$f.tmp" || { rm -f "$$f.tmp"; exit 1; }; \
+		fi; \
 		mv "$$f.tmp" "$$f"; \
 	done
-	@sed -i "" -e "s,SHORTNAME,$(PROJECT),g" ruff.toml
 
 # Refresh a template-managed file that contains named project regions.
 # Each file is mostly template-controlled; explicit start/end markers wrap
