@@ -196,6 +196,7 @@ update-files:
 		curl -fsSL "$(TEMPLATE_RAW)/$$f" -o "$$f.tmp" || { echo "    failed: $$f"; rm -f "$$f.tmp"; exit 1; }; \
 		mv "$$f.tmp" "$$f"; \
 	done
+	@sed -i "" -e "s,SHORTNAME,$(PROJECT),g" ruff.toml
 
 # Refresh a template-managed file that contains named project regions.
 # Each file is mostly template-controlled; explicit start/end markers wrap
